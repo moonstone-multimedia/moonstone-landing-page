@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ContactDialog } from "@/components/contact-dialog";
 import { CountdownCard } from "@/components/countdown-card";
 import { Hero } from "@/components/hero";
+import { submitContact } from "@/lib/submit-contact";
 
 /** Owns the sign-up state: which dialog is open and whether this visit has registered. */
 export function Landing() {
@@ -16,9 +17,10 @@ export function Landing() {
       <ContactDialog
         open={formOpen}
         onClose={() => setFormOpen(false)}
-        onSubmit={async () => {
-          setFormOpen(false);
-          return null;
+        onSubmit={async (contact) => {
+          const error = await submitContact(contact);
+          if (!error) setFormOpen(false);
+          return error;
         }}
       />
     </main>
