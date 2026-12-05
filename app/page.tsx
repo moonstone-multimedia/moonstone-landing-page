@@ -1,14 +1,10 @@
-import { CountdownCard } from "@/components/countdown-card";
-import { Hero } from "@/components/hero";
+import { Landing } from "@/components/landing";
 import { SiteFooter } from "@/components/site-footer";
 
 export default function Home() {
   return (
     <>
-      <main id="top" className="flex-1">
-        <Hero />
-        <CountdownCard />
-      </main>
+      <Landing />
       <SiteFooter />
     </>
   );
