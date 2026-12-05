@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   description: "Something is happening on 21.12.2026. Save your spot.",
 };
 
-// The Figma desktop frame is 1024 wide: past that, zoom the page so it grows with the screen instead of floating in margins.
-const scaleScript = `(function(){var d=document.documentElement;function f(){var w=window.innerWidth;d.style.zoom=w>1024?String(w/1024):""}f();addEventListener("resize",f)})()`;
+// The Figma desktop frame is 1024 wide: past that, zoom the page so it grows with the screen (at 60% of its rate, so it stays comfortable) instead of floating in margins.
+const scaleScript = `(function(){var d=document.documentElement;function f(){var w=window.innerWidth;d.style.zoom=w>1024?String(1+(w/1024-1)*0.6):""}f();addEventListener("resize",f)})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
