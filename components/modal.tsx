@@ -27,7 +27,8 @@ export function Modal({
     <dialog
       ref={ref}
       aria-labelledby={labelledBy}
-      onClose={onClose}
+      // Esc fires "close" while `open` is still true; a close we triggered ourselves arrives with `open` already false
+      onClose={() => open && onClose()}
       onClick={(e) => {
         // a click on the dim backdrop lands on the dialog element itself
         if (e.target === e.currentTarget) onClose();
