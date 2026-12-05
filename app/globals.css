@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Tokens come from the Figma file "Moonstone Website PVT" */
+@theme {
+  --color-ink: #0e0e0e;
+  --color-page: #f7f5f1;
+  --color-band: #eeebe5;
+  --color-pampas: #f2efe9;
+  --color-live: #ff3b2f;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-geist-sans), "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-chip: Consolas, var(--font-geist-mono), ui-monospace, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --radius-portrait: 28px;
+  --radius-card: 32px;
+
+  --shadow-float: 0 10px 15px 0 rgb(0 0 0 / 0.06);
+  --shadow-dialog: 0 16px 48px 0 rgb(0 0 0 / 0.16);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
 }
