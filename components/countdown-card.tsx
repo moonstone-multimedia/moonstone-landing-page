@@ -42,7 +42,7 @@ export function CountdownCard({ registered, onSave }: { registered?: boolean; on
 
   return (
     <section aria-labelledby="countdown-title" className="bg-page p-3 md:p-6">
-      <div className="relative mx-auto flex h-[756px] max-w-[976px] flex-col items-center justify-center gap-9 overflow-clip rounded-[32px] md:h-[592px] md:gap-11">
+      <div className="reveal relative mx-auto flex h-[756px] max-w-[976px] flex-col items-center justify-center gap-9 overflow-clip rounded-[32px] md:h-[592px] md:gap-11">
         <Image
           src="/img/countdown-bg.jpg"
           alt=""

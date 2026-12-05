@@ -7,7 +7,8 @@ export function Hero({ registered, onNotify }: { registered?: boolean; onNotify?
   return (
     <section className="relative h-[780px] overflow-clip bg-band md:h-[880px]">
       <SiteNav />
-      <div className="absolute top-[159px] left-1/2 aspect-[360/449] w-[calc(100%-30px)] max-w-[360px] -translate-x-1/2 md:top-[113.5px] md:aspect-[449/561] md:w-[449px] md:max-w-none">
+      <div style={{ "--d": "150ms" } as React.CSSProperties}
+        className="rise absolute top-[159px] left-1/2 aspect-[360/449] w-[calc(100%-30px)] max-w-[360px] -translate-x-1/2 md:top-[113.5px] md:aspect-[449/561] md:w-[449px] md:max-w-none">
         <Image
           src="/img/portrait.jpg"
           alt="Event poster: Bidishah and Whysir live at Little Bit Indie, Little Bit Sober"

@@ -12,7 +12,7 @@ const caption = "text-xs leading-[14.4px] tracking-[0.36px] text-ink/55";
 export function SiteFooter() {
   return (
     <footer className="flex flex-col gap-12 overflow-clip bg-page px-[15px] pt-7 pb-8 md:px-6 md:pt-[100px]">
-      <div className="mx-auto flex w-full max-w-[976px] flex-col gap-7">
+      <div className="reveal mx-auto flex w-full max-w-[976px] flex-col gap-7">
         <h2 className="text-[40px] leading-[48px] font-light tracking-[-1.44px]">
           Follow the making.
         </h2>
@@ -41,7 +41,7 @@ export function SiteFooter() {
         alt=""
         width={828}
         height={284}
-        className="mx-auto h-auto w-full max-w-[828px]"
+        className="reveal mx-auto h-auto w-full max-w-[828px]"
       />
 
       <div className="mx-auto flex w-full max-w-[976px] flex-col gap-2.5 border-t border-ink/12 pt-[21px] md:flex-row md:justify-between">

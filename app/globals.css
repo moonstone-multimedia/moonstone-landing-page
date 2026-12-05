@@ -26,3 +26,51 @@ body {
   font-family: var(--font-sans);
   font-weight: 300;
 }
+
+/* Motion: opacity and transform only, off for reduced-motion */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  /* scroll-in as sections enter the viewport; browsers without scroll timelines just show them */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+  dialog[open] {
+    animation: pop 0.25s ease-out;
+  }
+  dialog[open]::backdrop {
+    animation: fade 0.25s ease-out;
+  }
+  button {
+    transition: transform 0.15s ease-out;
+  }
+  button:enabled:hover {
+    transform: translateY(-1px);
+  }
+  button:enabled:active {
+    transform: scale(0.97);
+  }
+}

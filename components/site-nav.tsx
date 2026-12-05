@@ -11,7 +11,7 @@ export function SiteNav() {
   return (
     <nav
       aria-label="Main"
-      className="absolute inset-x-5 top-5 grid grid-cols-[1fr_auto] items-center md:inset-x-6 md:top-6 md:grid-cols-[1fr_auto_1fr]"
+      className="rise absolute inset-x-5 top-5 grid grid-cols-[1fr_auto] items-center md:inset-x-6 md:top-6 md:grid-cols-[1fr_auto_1fr]"
     >
       <Link
         href="/"
