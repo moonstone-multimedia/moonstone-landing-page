@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Moonstone landing page
 
-## Getting Started
+Single-page pre-launch site for Moonstone Multimedia ("HAPPENING 21.12.2026"): event poster with a "Notify me" pill, a registration countdown with "Save my spot", and a "Follow the making." footer. Sign-ups open a contact dialog and post to [Web3Forms](https://web3forms.com).
 
-First, run the development server:
+Built from the Figma file **Moonstone Website PVT** (`65TqBxtYS2sJ4o0E4ag7Ng`): desktop 1024w and mobile 390w, default and Registered states, plus the contact-details and contact-saved dialogs. Figma is the source of truth.
+
+## Stack
+
+Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4. Read `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # set NEXT_PUBLIC_WEB3FORMS_KEY
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Dev server. Restart it after changing `.env.local`. |
+| `npm run build` / `npm start` | Production build and server. |
+| `npm run lint` | ESLint. |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Without `NEXT_PUBLIC_WEB3FORMS_KEY` the form shows "Sign-up isn't connected yet".
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+```
+app/                 layout, global CSS (Figma tokens in @theme), the single page
+components/          hero, countdown-card, site-footer, contact-dialog, saved-dialog, modal, cta-button, icon
+lib/launch.ts        REGISTRATION_END (21 Dec 2026, 00:00 IST) and the countdown maths
+lib/validate.ts      email and phone checks (blur-first, in the dialog)
+lib/submit-contact.ts  Web3Forms request
+lib/links.ts         social URLs, contact email, event date label
+public/img/          assets downloaded from Figma (icons are masked so they take the text colour)
+```
 
-To learn more about Next.js, take a look at the following resources:
+`components/landing.tsx` owns the sign-up state. The Registered state ("Registered" with a tick on both buttons) lasts for the session only and resets on reload.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Open items
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The footer "Privacy" is plain text: there is no privacy page yet.
+- The event poster, countdown photo and footer wavy lines are Figma exports; replace them in `public/img/` when the artwork changes.
