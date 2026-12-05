@@ -17,12 +17,19 @@ export const metadata: Metadata = {
   description: "Something is happening on 21.12.2026. Save your spot.",
 };
 
+// The Figma desktop frame is 1024 wide: past that, zoom the page so it grows with the screen instead of floating in margins.
+const scaleScript = `(function(){var d=document.documentElement;function f(){var w=window.innerWidth;d.style.zoom=w>1024?String(w/1024):""}f();addEventListener("resize",f)})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: scaleScript }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
