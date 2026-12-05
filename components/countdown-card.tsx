@@ -29,7 +29,7 @@ function Unit({ value, label }: { value: string; label: string }) {
 }
 
 /** Registration countdown over the gradient photo, with the "Save my spot" pill. */
-export function CountdownCard({ onSave }: { onSave?: () => void }) {
+export function CountdownCard({ registered, onSave }: { registered?: boolean; onSave?: () => void }) {
   // null until mounted: the server cannot know "now", so show dashes instead of a mismatch
   const [left, setLeft] = useState<TimeLeft | null>(null);
 
@@ -80,7 +80,7 @@ export function CountdownCard({ onSave }: { onSave?: () => void }) {
         </div>
 
         <div className="relative flex flex-col items-center gap-4">
-          <CtaButton variant="light" onClick={onSave}>
+          <CtaButton variant="light" registered={registered} onClick={onSave}>
             Save my spot
           </CtaButton>
           <div className="flex items-center gap-[18px] text-sm leading-[16.8px]">

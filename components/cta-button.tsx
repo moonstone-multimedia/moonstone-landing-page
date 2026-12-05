@@ -16,14 +16,16 @@ const button: Record<Variant, string> = {
   light: "bg-pampas text-ink w-[132px] md:w-[148px]",
 };
 
-/** Pill button inside a glass ring: "Notify me" (hero) and "Save my spot" (countdown card). */
+/** Pill button inside a glass ring: "Notify me" (hero) and "Save my spot" (countdown card). Once registered it reads "Registered" with a tick. */
 export function CtaButton({
   variant,
   children,
+  registered = false,
   onClick,
 }: {
   variant: Variant;
   children: React.ReactNode;
+  registered?: boolean;
   onClick?: () => void;
 }) {
   return (
@@ -33,10 +35,11 @@ export function CtaButton({
       <button
         type="button"
         onClick={onClick}
-        className={`flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full text-[15px] leading-[18px] font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:h-[52px] ${button[variant]}`}
+        disabled={registered}
+        className={`flex h-11 items-center justify-center gap-2 rounded-full text-[15px] leading-[18px] font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current enabled:cursor-pointer md:h-[52px] ${button[variant]}`}
       >
-        {children}
-        <Icon name="arrow" size={18} />
+        {registered ? "Registered" : children}
+        <Icon name={registered ? "check" : "arrow"} size={18} />
       </button>
     </div>
   );

@@ -3,7 +3,7 @@ import { CtaButton } from "@/components/cta-button";
 import { SiteNav } from "@/components/site-nav";
 
 /** Event poster with the floating "Notify me" pill straddling its bottom edge. */
-export function Hero({ onNotify }: { onNotify?: () => void }) {
+export function Hero({ registered, onNotify }: { registered?: boolean; onNotify?: () => void }) {
   return (
     <section className="relative h-[780px] overflow-clip bg-band md:h-[880px]">
       <SiteNav />
@@ -17,7 +17,7 @@ export function Hero({ onNotify }: { onNotify?: () => void }) {
           className="rounded-[28px] object-cover"
         />
         <div className="absolute inset-x-0 -bottom-12 flex justify-center">
-          <CtaButton variant="dark" onClick={onNotify}>
+          <CtaButton variant="dark" registered={registered} onClick={onNotify}>
             Notify me
           </CtaButton>
         </div>

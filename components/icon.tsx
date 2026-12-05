@@ -1,4 +1,4 @@
-type IconName = "arrow" | "instagram" | "youtube" | "share" | "external";
+type IconName = "arrow" | "check" | "instagram" | "youtube" | "share" | "external";
 
 /** Figma icons are black strokes; paint them with the current text colour through a CSS mask. */
 export function Icon({ name, size }: { name: IconName; size: number }) {

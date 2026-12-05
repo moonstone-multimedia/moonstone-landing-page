@@ -4,25 +4,33 @@ import { useState } from "react";
 import { ContactDialog } from "@/components/contact-dialog";
 import { CountdownCard } from "@/components/countdown-card";
 import { Hero } from "@/components/hero";
+import { SavedDialog } from "@/components/saved-dialog";
 import { submitContact } from "@/lib/submit-contact";
 
 /** Owns the sign-up state: which dialog is open and whether this visit has registered. */
 export function Landing() {
-  const [formOpen, setFormOpen] = useState(false);
+  const [dialog, setDialog] = useState<"form" | "saved" | null>(null);
+  const [registered, setRegistered] = useState(false); // session only: resets on reload
+
+  const close = () => setDialog(null);
 
   return (
     <main id="top" className="flex-1">
-      <Hero onNotify={() => setFormOpen(true)} />
-      <CountdownCard onSave={() => setFormOpen(true)} />
+      <Hero registered={registered} onNotify={() => setDialog("form")} />
+      <CountdownCard registered={registered} onSave={() => setDialog("form")} />
       <ContactDialog
-        open={formOpen}
-        onClose={() => setFormOpen(false)}
+        open={dialog === "form"}
+        onClose={close}
         onSubmit={async (contact) => {
           const error = await submitContact(contact);
-          if (!error) setFormOpen(false);
+          if (!error) {
+            setRegistered(true);
+            setDialog("saved");
+          }
           return error;
         }}
       />
+      <SavedDialog open={dialog === "saved"} onClose={close} />
     </main>
   );
 }
